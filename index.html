@@ -344,7 +344,7 @@
           <div class="bg-emerald-950/60 p-4 rounded-2xl border border-emerald-400/40 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs text-emerald-200/80">Compte de dépôt sélectionné :</span>
-              <span id="selected-rp-name" class="text-xs font-extrabold text-emerald-400">Wave Money</span>
+              <span id="selected-rp-name" class="text-xs font-extrabold text-emerald-400">Wave Money (05 65 70 39 05)</span>
             </div>
 
             <div>
@@ -559,10 +559,10 @@
             </p>
 
             <div class="grid grid-cols-2 gap-2.5 pt-1">
-              <a id="support-call-btn" href="tel:+2250000000000" onclick="handleSupportCall(event)" class="py-3 px-3 rounded-xl teal-gradient text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-teal-500/20">
+              <a id="support-call-btn" href="tel:+2250507646509" onclick="handleSupportCall(event)" class="py-3 px-3 rounded-xl teal-gradient text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-teal-500/20">
                 <i data-lucide="phone-call" class="w-4 h-4"></i> Appeler le Support
               </a>
-              <a id="support-whatsapp-btn" href="https://wa.me/2250000000000" target="_blank" rel="noopener" onclick="handleSupportWhatsApp(event)" class="py-3 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-extrabold text-xs flex items-center justify-center gap-1.5">
+              <a id="support-whatsapp-btn" href="https://wa.me/message/FKZ23Q4TX2GDO1" target="_blank" rel="noopener noreferrer" onclick="handleSupportWhatsApp(event)" class="py-3 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-extrabold text-xs flex items-center justify-center gap-1.5">
                 <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp Direct
               </a>
             </div>
@@ -571,7 +571,7 @@
           <div class="bg-teal-950/50 p-4 rounded-2xl border border-teal-500/30 flex items-center justify-between gap-2">
             <div>
               <p class="text-[11px] text-teal-200/75">Ligne téléphonique Service Client A-T-Elle :</p>
-              <p id="support-phone-display" class="text-sm font-extrabold text-white tracking-wide mt-0.5">À configurer (Numéro Support)</p>
+              <p id="support-phone-display" class="text-sm font-extrabold text-white tracking-wide mt-0.5">+225 05 07 64 65 09</p>
             </div>
             <button type="button" onclick="copySupportPhone()" class="px-3 py-2 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/30 text-teal-200 text-xs font-extrabold flex items-center gap-1 shrink-0">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copier
@@ -864,12 +864,13 @@
     ];
 
     const SUPPORT_CONFIG = {
-      phoneDisplay: 'À configurer (Numéro Support)',
-      rawPhone: ''
+      phoneDisplay: '+225 05 07 64 65 09',
+      rawPhone: '+2250507646509',
+      whatsappUrl: 'https://wa.me/message/FKZ23Q4TX2GDO1'
     };
 
     const RECHARGE_POINTS = [
-      { id: 'wave', name: 'Wave Money', number: 'À configurer (Wave)', holder: 'A-T-Elle Entreprise', status: 'Disponible', available: true, badge: 'WV', color: 'text-sky-400' },
+      { id: 'wave', name: 'Wave Money', number: '05 65 70 39 05', holder: 'A-T-Elle Entreprise', status: 'Disponible', available: true, badge: 'WV', color: 'text-sky-400' },
       { id: 'mtn', name: 'MTN Money', number: 'À configurer (MTN)', holder: 'A-T-Elle Entreprise', status: 'Disponible', available: true, badge: 'MTN', color: 'text-yellow-400' },
       { id: 'moov', name: 'Moov Money', number: 'À configurer (Moov)', holder: 'A-T-Elle Entreprise', status: 'Disponible', available: true, badge: 'MV', color: 'text-blue-400' },
       { id: 'orange', name: 'Orange Money', number: '', holder: '', status: 'Non disponible pour le moment', available: false, badge: 'OR', color: 'text-orange-400' }
@@ -1706,9 +1707,9 @@
 
       if (SUPPORT_CONFIG.rawPhone) {
         callBtn.href = `tel:${SUPPORT_CONFIG.rawPhone}`;
-        const waDigits = SUPPORT_CONFIG.rawPhone.replace(/\D/g, '');
-        const msg = encodeURIComponent(`Bonjour Service Client A-T-Elle, je suis ${state.user.name} (${state.user.phone}). J'ai besoin d'assistance.`);
-        waBtn.href = `https://wa.me/${waDigits}?text=${msg}`;
+      }
+      if (SUPPORT_CONFIG.whatsappUrl) {
+        waBtn.href = SUPPORT_CONFIG.whatsappUrl;
       }
 
       const list = document.getElementById('support-tickets-list');
@@ -1739,14 +1740,14 @@
     };
 
     window.handleSupportWhatsApp = function(e) {
-      if (!SUPPORT_CONFIG.rawPhone) {
+      if (!SUPPORT_CONFIG.whatsappUrl) {
         e.preventDefault();
-        showToast('Le numéro WhatsApp du Service Client A-T-Elle sera bientôt actif.', 'error');
+        showToast('Le lien WhatsApp du Service Client A-T-Elle sera bientôt actif.', 'error');
       }
     };
 
     window.copySupportPhone = function() {
-      if (!SUPPORT_CONFIG.rawPhone) {
+      if (!SUPPORT_CONFIG.phoneDisplay) {
         showToast('Numéro du Service Client A-T-Elle non encore configuré.', 'error');
         return;
       }

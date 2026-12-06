@@ -34,7 +34,6 @@
     }
     .card-glass {
       background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
     input[type="number"]::-webkit-inner-spin-button,
@@ -47,10 +46,10 @@
 <body class="min-h-screen flex justify-center bg-[#030712]">
 
   <!-- Conteneur Principal Mobile-First -->
-  <div id="app" class="w-full max-w-md min-h-screen bg-[#0b1120] relative shadow-2xl border-x border-slate-800/70 flex flex-col transition-colors duration-300">
+  <div id="app" class="w-full max-w-md min-h-screen bg-[#0b1120] relative shadow-2xl border-x border-slate-800/70 flex flex-col">
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92%] w-auto px-4 py-3 rounded-xl shadow-2xl text-xs font-bold flex items-center gap-2 transition-all duration-300">
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92%] w-auto px-4 py-3 rounded-xl shadow-2xl text-xs font-bold flex items-center gap-2">
       <i id="toast-icon" data-lucide="check-circle" class="w-4 h-4 shrink-0"></i>
       <span id="toast-msg">Notification</span>
     </div>
@@ -67,10 +66,10 @@
 
       <!-- Onglets Connexion / Inscription -->
       <div class="grid grid-cols-2 bg-slate-900/90 p-1 rounded-xl border border-slate-800 mb-6">
-        <button type="button" id="tab-register" onclick="switchAuthTab('register')" class="py-2.5 text-sm font-bold rounded-lg gold-gradient text-slate-950 transition">
+        <button type="button" id="tab-register" onclick="switchAuthTab('register')" class="py-2.5 text-sm font-bold rounded-lg gold-gradient text-slate-950">
           Inscription
         </button>
-        <button type="button" id="tab-login" onclick="switchAuthTab('login')" class="py-2.5 text-sm font-bold rounded-lg text-slate-400 hover:text-white transition">
+        <button type="button" id="tab-login" onclick="switchAuthTab('login')" class="py-2.5 text-sm font-bold rounded-lg text-slate-400 hover:text-white">
           Connexion
         </button>
       </div>
@@ -118,7 +117,7 @@
           </div>
         </div>
 
-        <button type="submit" id="reg-submit-btn" class="w-full py-3.5 rounded-xl gold-gradient text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 hover:opacity-95 transition mt-2">
+        <button type="submit" id="reg-submit-btn" class="w-full py-3.5 rounded-xl gold-gradient text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 hover:opacity-95 mt-2">
           Créer mon compte & Accéder
         </button>
       </form>
@@ -149,7 +148,7 @@
           </div>
         </div>
 
-        <button type="submit" id="login-submit-btn" class="w-full py-3.5 rounded-xl gold-gradient text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 hover:opacity-95 transition mt-2">
+        <button type="submit" id="login-submit-btn" class="w-full py-3.5 rounded-xl gold-gradient text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 hover:opacity-95 mt-2">
           Se connecter
         </button>
       </form>
@@ -158,8 +157,8 @@
     <!-- ================= APPLICATION PRINCIPALE ================= -->
     <div id="main-app" class="hidden flex-1 flex flex-col pb-24">
 
-      <!-- En-tête Fixe Dynamique -->
-      <header id="app-header" class="sticky top-0 z-30 bg-[#0b1120]/90 backdrop-blur-md border-b border-white/10 px-4 py-3.5 flex items-center justify-between transition-colors duration-300">
+      <!-- En-tête Fixe Stable -->
+      <header id="app-header" class="sticky top-0 z-30 bg-[#0b1120] border-b border-white/10 px-4 py-3.5 flex items-center justify-between">
         <div onclick="navigate('home')" class="flex items-center gap-2.5 cursor-pointer">
           <div id="header-logo-box" class="w-9 h-9 rounded-xl gold-gradient flex items-center justify-center shadow">
             <i data-lucide="trending-up" class="w-5 h-5 text-slate-950 stroke-[2.5]"></i>
@@ -173,10 +172,10 @@
           <span id="sync-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">
             Enregistré
           </span>
-          <button type="button" onclick="navigate('support')" class="w-8 h-8 rounded-full bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/30 flex items-center justify-center text-teal-300 transition" title="Service Client A-T-Elle">
+          <button type="button" onclick="navigate('support')" class="w-8 h-8 rounded-full bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/30 flex items-center justify-center text-teal-300" title="Service Client A-T-Elle">
             <i data-lucide="headphones" class="w-4 h-4"></i>
           </button>
-          <button type="button" onclick="navigate('account')" class="flex items-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/15 px-3 py-1.5 rounded-full text-xs font-semibold text-amber-300 transition">
+          <button type="button" onclick="navigate('account')" class="flex items-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/15 px-3 py-1.5 rounded-full text-xs font-semibold text-amber-300">
             <i data-lucide="user-circle" class="w-4 h-4"></i>
             <span>Compte</span>
           </button>
@@ -189,7 +188,6 @@
         <!-- ==================== PAGE 1 : ACCUEIL ==================== -->
         <section id="page-home" class="space-y-5">
           <div class="rounded-2xl p-5 bg-gradient-to-br from-slate-900 via-[#131c31] to-slate-900 border border-amber-500/35 shadow-xl relative overflow-hidden">
-            <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-amber-500/15 blur-2xl"></div>
             <div class="flex justify-between items-start">
               <div>
                 <p class="text-xs text-slate-400 font-medium">Solde disponible</p>
@@ -206,7 +204,7 @@
                 <p id="home-invested" class="text-xs font-bold text-slate-200 mt-0.5">0 FCFA</p>
               </div>
               <div>
-                <p class="text-[10px] text-slate-400">Gains totaux</p>
+                <p class="text-[10px] text-slate-400">Revenus réclamés</p>
                 <p id="home-earnings" class="text-xs font-bold text-emerald-400 mt-0.5">0 FCFA</p>
               </div>
               <div>
@@ -216,43 +214,54 @@
             </div>
           </div>
 
+          <!-- Bloc Réclamation 24h sur l'Accueil -->
+          <div id="home-claim-box" class="hidden bg-amber-950/50 border border-amber-500/35 rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-amber-300 uppercase flex items-center gap-1.5">
+                <i data-lucide="gift" class="w-4 h-4 text-amber-400"></i> Réclamation des Revenus (Cycle 24h)
+              </span>
+              <span id="home-claim-summary" class="text-[11px] font-bold text-emerald-400">0 pack(s)</span>
+            </div>
+            <div id="home-claim-list" class="space-y-2"></div>
+          </div>
+
           <div class="grid grid-cols-3 gap-2.5">
-            <button type="button" onclick="navigate('plans')" class="bg-amber-950/50 border border-amber-500/30 p-3.5 rounded-2xl flex flex-col items-center gap-2 hover:border-amber-400 transition">
+            <button type="button" onclick="navigate('plans')" class="bg-amber-950/50 border border-amber-500/30 p-3.5 rounded-2xl flex flex-col items-center gap-2 hover:border-amber-400">
               <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
                 <i data-lucide="gem" class="w-5 h-5"></i>
               </div>
               <span class="text-[11px] font-bold text-amber-100 text-center leading-tight">Plans d'invest.</span>
             </button>
 
-            <button type="button" onclick="navigate('recharge')" class="bg-emerald-950/60 border border-emerald-500/30 p-3.5 rounded-2xl flex flex-col items-center gap-2 hover:border-emerald-400 transition">
+            <button type="button" onclick="navigate('recharge')" class="bg-emerald-950/60 border border-emerald-500/30 p-3.5 rounded-2xl flex flex-col items-center gap-2 hover:border-emerald-400">
               <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
                 <i data-lucide="arrow-down-circle" class="w-5 h-5"></i>
               </div>
               <span class="text-[11px] font-bold text-emerald-100">Recharge</span>
             </button>
 
-            <button type="button" onclick="navigate('withdraw')" class="bg-rose-950/60 border border-rose-500/30 p-3.5 rounded-2xl flex flex-col items-center gap-2 hover:border-rose-400 transition">
+            <button type="button" onclick="navigate('withdraw')" class="bg-rose-950/60 border border-rose-500/30 p-3.5 rounded-2xl flex flex-col items-center gap-2 hover:border-rose-400">
               <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center">
                 <i data-lucide="arrow-up-circle" class="w-5 h-5"></i>
               </div>
               <span class="text-[11px] font-bold text-rose-100">Retrait</span>
             </button>
 
-            <button type="button" onclick="navigate('wallet')" class="bg-sky-950/60 border border-sky-500/30 p-3.5 rounded-2xl flex flex-col items-center gap-2 hover:border-sky-400 transition">
+            <button type="button" onclick="navigate('wallet')" class="bg-sky-950/60 border border-sky-500/30 p-3.5 rounded-2xl flex flex-col items-center gap-2 hover:border-sky-400">
               <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center">
                 <i data-lucide="wallet" class="w-5 h-5"></i>
               </div>
               <span class="text-[11px] font-bold text-sky-100 text-center leading-tight">Lier Portefeuille</span>
             </button>
 
-            <button type="button" onclick="navigate('team')" class="bg-purple-950/60 border border-purple-500/30 p-3.5 rounded-2xl flex flex-col items-center gap-2 hover:border-purple-400 transition">
+            <button type="button" onclick="navigate('team')" class="bg-purple-950/60 border border-purple-500/30 p-3.5 rounded-2xl flex flex-col items-center gap-2 hover:border-purple-400">
               <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center">
                 <i data-lucide="users" class="w-5 h-5"></i>
               </div>
               <span class="text-[11px] font-bold text-purple-100">Équipes</span>
             </button>
 
-            <button type="button" onclick="navigate('support')" class="bg-teal-950/60 border border-teal-500/30 p-3.5 rounded-2xl flex flex-col items-center gap-2 hover:border-teal-400 transition">
+            <button type="button" onclick="navigate('support')" class="bg-teal-950/60 border border-teal-500/30 p-3.5 rounded-2xl flex flex-col items-center gap-2 hover:border-teal-400">
               <div class="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center">
                 <i data-lucide="headphones" class="w-5 h-5"></i>
               </div>
@@ -261,7 +270,7 @@
           </div>
 
           <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" onclick="navigate('history-recharge')" class="bg-emerald-950/40 border border-emerald-500/25 px-3.5 py-3 rounded-xl flex items-center justify-between hover:border-emerald-400/50 transition">
+            <button type="button" onclick="navigate('history-recharge')" class="bg-emerald-950/40 border border-emerald-500/25 px-3.5 py-3 rounded-xl flex items-center justify-between hover:border-emerald-400/50">
               <div class="flex items-center gap-2">
                 <i data-lucide="history" class="w-4 h-4 text-emerald-400"></i>
                 <span class="text-xs font-semibold text-emerald-100">Hist. Recharge</span>
@@ -269,7 +278,7 @@
               <i data-lucide="chevron-right" class="w-4 h-4 text-emerald-400/70"></i>
             </button>
 
-            <button type="button" onclick="navigate('history-withdraw')" class="bg-rose-950/40 border border-rose-500/25 px-3.5 py-3 rounded-xl flex items-center justify-between hover:border-rose-400/50 transition">
+            <button type="button" onclick="navigate('history-withdraw')" class="bg-rose-950/40 border border-rose-500/25 px-3.5 py-3 rounded-xl flex items-center justify-between hover:border-rose-400/50">
               <div class="flex items-center gap-2">
                 <i data-lucide="file-clock" class="w-4 h-4 text-rose-400"></i>
                 <span class="text-xs font-semibold text-rose-100">Hist. Retrait</span>
@@ -292,7 +301,7 @@
 
           <div id="active-investments-box" class="hidden space-y-2.5">
             <div class="flex items-center justify-between">
-              <h3 class="text-xs font-bold text-amber-300 uppercase">Mes Produits Achetés (Cycle 24h)</h3>
+              <h3 class="text-xs font-bold text-amber-300 uppercase">Mes Packs Achetés (Réclamation chaque 24h)</h3>
               <span id="active-count" class="text-xs text-amber-400 font-bold">0 actif</span>
             </div>
             <div id="active-investments-list" class="space-y-2.5"></div>
@@ -549,7 +558,7 @@
                 <div>
                   <h3 class="text-sm font-extrabold text-white">Assistance Officielle A-T-Elle</h3>
                   <p class="text-[11px] text-teal-300 flex items-center gap-1.5 mt-0.5">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Conseillers en ligne (08h00 – 22h00)
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Conseillers en ligne (08h00 – 22h00)
                   </p>
                 </div>
               </div>
@@ -618,8 +627,8 @@
               <p class="text-teal-100/75 mt-1.5 leading-relaxed">Allez dans « Recharge », copiez le numéro officiel de l'entreprise (Wave, MTN ou Moov), effectuez le transfert puis collez l'ID de transaction reçu.</p>
             </details>
             <details class="bg-slate-950/70 rounded-xl p-3 border border-teal-500/20 text-xs">
-              <summary class="font-bold text-white cursor-pointer">Quand puis-je réclamer mes gains ?</summary>
-              <p class="text-teal-100/75 mt-1.5 leading-relaxed">Chaque produit acheté génère ses revenus toutes les 24 heures. Dès que le compteur atteint 00h 00m 00s, cliquez sur « Réclamer » dans Plans d'investissement.</p>
+              <summary class="font-bold text-white cursor-pointer">Quand puis-je réclamer mes revenus ?</summary>
+              <p class="text-teal-100/75 mt-1.5 leading-relaxed">Après l'achat d'un pack, il faut attendre 24 heures pour pouvoir réclamer les revenus correspondants. Cliquez ensuite sur « Réclamer ».</p>
             </details>
             <details class="bg-slate-950/70 rounded-xl p-3 border border-teal-500/20 text-xs">
               <summary class="font-bold text-white cursor-pointer">Quel est le montant minimum de retrait ?</summary>
@@ -674,7 +683,7 @@
           </div>
 
           <div class="card-glass rounded-2xl divide-y divide-slate-800/80 overflow-hidden">
-            <button type="button" onclick="navigate('home')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-800/50 transition">
+            <button type="button" onclick="navigate('home')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-800/50">
               <div class="flex items-center gap-3">
                 <i data-lucide="home" class="w-4 h-4 text-amber-400"></i>
                 <span class="text-sm font-semibold text-slate-200">Accueil</span>
@@ -682,7 +691,7 @@
               <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
             </button>
 
-            <button type="button" onclick="navigate('plans')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-800/50 transition">
+            <button type="button" onclick="navigate('plans')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-800/50">
               <div class="flex items-center gap-3">
                 <i data-lucide="gem" class="w-4 h-4 text-amber-400"></i>
                 <span class="text-sm font-semibold text-slate-200">Plans d'investissement</span>
@@ -690,7 +699,7 @@
               <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
             </button>
 
-            <button type="button" onclick="navigate('recharge')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-800/50 transition">
+            <button type="button" onclick="navigate('recharge')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-800/50">
               <div class="flex items-center gap-3">
                 <i data-lucide="arrow-down-circle" class="w-4 h-4 text-emerald-400"></i>
                 <span class="text-sm font-semibold text-slate-200">Recharge</span>
@@ -698,7 +707,7 @@
               <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
             </button>
 
-            <button type="button" onclick="navigate('withdraw')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-800/50 transition">
+            <button type="button" onclick="navigate('withdraw')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-800/50">
               <div class="flex items-center gap-3">
                 <i data-lucide="arrow-up-circle" class="w-4 h-4 text-rose-400"></i>
                 <span class="text-sm font-semibold text-slate-200">Retrait</span>
@@ -706,7 +715,7 @@
               <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
             </button>
 
-            <button type="button" onclick="navigate('wallet')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-800/50 transition">
+            <button type="button" onclick="navigate('wallet')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-800/50">
               <div class="flex items-center gap-3">
                 <i data-lucide="wallet" class="w-4 h-4 text-sky-400"></i>
                 <span class="text-sm font-semibold text-slate-200">Lier mon portefeuille</span>
@@ -714,7 +723,7 @@
               <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
             </button>
 
-            <button type="button" onclick="navigate('team')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-800/50 transition">
+            <button type="button" onclick="navigate('team')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-800/50">
               <div class="flex items-center gap-3">
                 <i data-lucide="users" class="w-4 h-4 text-purple-400"></i>
                 <span class="text-sm font-semibold text-slate-200">Équipes & Parrainages</span>
@@ -722,7 +731,7 @@
               <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
             </button>
 
-            <button type="button" onclick="navigate('support')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-800/50 transition">
+            <button type="button" onclick="navigate('support')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-800/50">
               <div class="flex items-center gap-3">
                 <i data-lucide="headphones" class="w-4 h-4 text-teal-400"></i>
                 <span class="text-sm font-semibold text-slate-200">Service Client A-T-Elle</span>
@@ -730,7 +739,7 @@
               <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
             </button>
 
-            <button type="button" onclick="navigate('history-recharge')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-800/50 transition">
+            <button type="button" onclick="navigate('history-recharge')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-800/50">
               <div class="flex items-center gap-3">
                 <i data-lucide="history" class="w-4 h-4 text-emerald-400"></i>
                 <span class="text-sm font-semibold text-slate-200">Historique de recharge</span>
@@ -738,7 +747,7 @@
               <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
             </button>
 
-            <button type="button" onclick="navigate('history-withdraw')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-800/50 transition">
+            <button type="button" onclick="navigate('history-withdraw')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-800/50">
               <div class="flex items-center gap-3">
                 <i data-lucide="file-clock" class="w-4 h-4 text-amber-400"></i>
                 <span class="text-sm font-semibold text-slate-200">Historique de retrait</span>
@@ -782,7 +791,7 @@
       </main>
 
       <!-- Barre de Navigation Inférieure -->
-      <nav id="bottom-nav" class="fixed bottom-0 w-full max-w-md bg-[#0f172a]/95 backdrop-blur-md border-t border-white/10 px-2 py-2 grid grid-cols-5 z-40 transition-colors duration-300">
+      <nav id="bottom-nav" class="fixed bottom-0 w-full max-w-md bg-[#0f172a] border-t border-white/10 px-2 py-2 grid grid-cols-5 z-40">
         <button type="button" onclick="navigate('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 py-1 text-amber-400">
           <i data-lucide="home" class="w-5 h-5"></i>
           <span class="text-[10px] font-bold">Accueil</span>
@@ -828,7 +837,9 @@
       ref,
       set,
       get,
-      push
+      push,
+      onValue,
+      update
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
     const firebaseConfig = {
@@ -877,16 +888,16 @@
     ];
 
     const PAGE_THEMES = {
-      'home': { bg: '#0b1120', header: 'rgba(11, 17, 32, 0.92)', navText: 'text-amber-400' },
-      'plans': { bg: '#171206', header: 'rgba(23, 18, 6, 0.92)', navText: 'text-amber-400' },
-      'recharge': { bg: '#051914', header: 'rgba(5, 25, 20, 0.92)', navText: 'text-emerald-400' },
-      'history-recharge': { bg: '#051914', header: 'rgba(5, 25, 20, 0.92)', navText: 'text-emerald-400' },
-      'withdraw': { bg: '#19080e', header: 'rgba(25, 8, 14, 0.92)', navText: 'text-rose-400' },
-      'history-withdraw': { bg: '#19080e', header: 'rgba(25, 8, 14, 0.92)', navText: 'text-rose-400' },
-      'wallet': { bg: '#061622', header: 'rgba(6, 22, 34, 0.92)', navText: 'text-sky-400' },
-      'team': { bg: '#130921', header: 'rgba(19, 9, 33, 0.92)', navText: 'text-purple-400' },
-      'support': { bg: '#041b1e', header: 'rgba(4, 27, 30, 0.92)', navText: 'text-teal-400' },
-      'account': { bg: '#0d121d', header: 'rgba(13, 18, 29, 0.92)', navText: 'text-amber-400' }
+      'home': { bg: '#0b1120', header: '#0b1120', navText: 'text-amber-400' },
+      'plans': { bg: '#171206', header: '#171206', navText: 'text-amber-400' },
+      'recharge': { bg: '#051914', header: '#051914', navText: 'text-emerald-400' },
+      'history-recharge': { bg: '#051914', header: '#051914', navText: 'text-emerald-400' },
+      'withdraw': { bg: '#19080e', header: '#19080e', navText: 'text-rose-400' },
+      'history-withdraw': { bg: '#19080e', header: '#19080e', navText: 'text-rose-400' },
+      'wallet': { bg: '#061622', header: '#061622', navText: 'text-sky-400' },
+      'team': { bg: '#130921', header: '#130921', navText: 'text-purple-400' },
+      'support': { bg: '#041b1e', header: '#041b1e', navText: 'text-teal-400' },
+      'account': { bg: '#0d121d', header: '#0d121d', navText: 'text-amber-400' }
     };
 
     let state = {
@@ -906,6 +917,15 @@
       pendingSync: false,
       pendingEvents: []
     };
+
+    let currentPage = 'home';
+    let unsubscribeUser = null;
+    let unsubscribeRecharges = null;
+    let isSubmittingAuth = false;
+
+    function normalizePhone(phone) {
+      return String(phone || '').replace(/[^\d+]/g, '').trim();
+    }
 
     function phoneToAuthEmail(fullPhone) {
       const digits = String(fullPhone || '').replace(/\D/g, '');
@@ -948,6 +968,98 @@
       ]);
     }
 
+    function startRealtimeListeners(uid) {
+      if (unsubscribeUser) {
+        unsubscribeUser();
+        unsubscribeUser = null;
+      }
+      if (unsubscribeRecharges) {
+        unsubscribeRecharges();
+        unsubscribeRecharges = null;
+      }
+
+      if (uid) {
+        unsubscribeUser = onValue(ref(db, 'users/' + uid), (snap) => {
+          if (!snap.exists()) return;
+          const data = snap.val();
+          state = {
+            ...state,
+            ...data,
+            uid,
+            linkedWallets: Array.isArray(data.linkedWallets) ? data.linkedWallets : [],
+            activePlans: Array.isArray(data.activePlans) ? data.activePlans : [],
+            rechargeHistory: Array.isArray(data.rechargeHistory) ? data.rechargeHistory : [],
+            withdrawHistory: Array.isArray(data.withdrawHistory) ? data.withdrawHistory : [],
+            teamMembers: Array.isArray(data.teamMembers) ? data.teamMembers : [],
+            supportTickets: Array.isArray(data.supportTickets) ? data.supportTickets : []
+          };
+          saveLocalState();
+          setSyncBadge('Cloud OK', true);
+          if (!document.getElementById('main-app').classList.contains('hidden')) {
+            renderAll();
+          }
+        });
+      }
+
+      const myNormPhone = normalizePhone(state.user?.phone || '');
+      unsubscribeRecharges = onValue(ref(db, 'recharges'), async (snap) => {
+        if (!snap.exists()) return;
+        const allRecharges = snap.val();
+        let changed = false;
+
+        Object.entries(allRecharges).forEach(([pushKey, rec]) => {
+          if (!rec || typeof rec !== 'object') return;
+          const sameUser =
+            (uid && rec.uid && rec.uid === uid) ||
+            (myNormPhone && normalizePhone(rec.userPhone || rec.phone || '') === myNormPhone);
+
+          if (!sameUser) return;
+
+          const statusNorm = String(rec.status || '').trim().toLowerCase();
+          const isValidated = statusNorm === 'validated' || statusNorm === 'approuvé' || statusNorm === 'approuve';
+
+          const existingIdx = state.rechargeHistory.findIndex(
+            item => (rec.id && item.id === rec.id) || (rec.ref && item.ref === rec.ref)
+          );
+
+          if (existingIdx !== -1) {
+            const localItem = state.rechargeHistory[existingIdx];
+            if (isValidated && localItem.status !== 'Approuvé') {
+              localItem.status = 'Approuvé';
+              changed = true;
+            }
+          } else if (rec.id || rec.amount) {
+            state.rechargeHistory.unshift({
+              id: rec.id || pushKey,
+              uid: rec.uid || uid || '',
+              userName: rec.userName || state.user?.name || '',
+              userPhone: rec.userPhone || rec.phone || state.user?.phone || '',
+              amount: Number(rec.amount || 0),
+              method: rec.method || 'Wave Money',
+              ref: rec.ref || rec.reference || '',
+              status: isValidated ? 'Approuvé' : 'En attente',
+              date: rec.date || new Date().toLocaleString('fr-FR')
+            });
+            changed = true;
+          }
+        });
+
+        if (changed) {
+          saveLocalState();
+          if (uid) {
+            try {
+              await update(ref(db, 'users/' + uid), {
+                rechargeHistory: state.rechargeHistory
+              });
+            } catch (_) {}
+          }
+          if (!document.getElementById('main-app').classList.contains('hidden')) {
+            renderAll();
+          }
+        }
+      });
+    }
+
     async function persistAll(extraNode = null) {
       if (extraNode) {
         state.pendingEvents = Array.isArray(state.pendingEvents) ? state.pendingEvents : [];
@@ -967,6 +1079,7 @@
         const userPayload = {
           uid: targetUid,
           user: state.user,
+          phone: state.user?.phone || '',
           balance: state.balance,
           invested: state.invested,
           earnings: state.earnings,
@@ -1025,6 +1138,7 @@
           };
           saveLocalState();
           setSyncBadge('Cloud OK', true);
+          startRealtimeListeners(uid);
           return;
         }
       } catch (_) {
@@ -1035,6 +1149,7 @@
         state.user = fallbackUser;
       }
       await persistAll();
+      startRealtimeListeners(uid);
     }
 
     function formatFCFA(amount) {
@@ -1055,7 +1170,7 @@
       const toastMsg = document.getElementById('toast-msg');
       const toastIcon = document.getElementById('toast-icon');
 
-      toast.className = 'fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-[92%] px-4 py-3 rounded-xl shadow-2xl text-xs font-bold flex items-center gap-2 transition-all duration-300';
+      toast.className = 'fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-[92%] px-4 py-3 rounded-xl shadow-2xl text-xs font-bold flex items-center gap-2';
       if (type === 'error') {
         toast.classList.add('bg-rose-600', 'text-white');
         toastIcon.setAttribute('data-lucide', 'alert-circle');
@@ -1070,7 +1185,7 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
-      }, 3200);
+      }, 3000);
     }
 
     function copyText(text, customLabel) {
@@ -1093,20 +1208,20 @@
       if (tab === 'register') {
         regForm.classList.remove('hidden');
         logForm.classList.add('hidden');
-        tabReg.className = 'py-2.5 text-sm font-bold rounded-lg gold-gradient text-slate-950 transition';
-        tabLog.className = 'py-2.5 text-sm font-bold rounded-lg text-slate-400 hover:text-white transition';
+        tabReg.className = 'py-2.5 text-sm font-bold rounded-lg gold-gradient text-slate-950';
+        tabLog.className = 'py-2.5 text-sm font-bold rounded-lg text-slate-400 hover:text-white';
       } else {
         regForm.classList.add('hidden');
         logForm.classList.remove('hidden');
-        tabLog.className = 'py-2.5 text-sm font-bold rounded-lg gold-gradient text-slate-950 transition';
-        tabReg.className = 'py-2.5 text-sm font-bold rounded-lg text-slate-400 hover:text-white transition';
+        tabLog.className = 'py-2.5 text-sm font-bold rounded-lg gold-gradient text-slate-950';
+        tabReg.className = 'py-2.5 text-sm font-bold rounded-lg text-slate-400 hover:text-white';
       }
     };
 
     window.handleRegister = async function(e) {
       e.preventDefault();
       const btn = document.getElementById('reg-submit-btn');
-      if (btn.disabled) return;
+      if (btn.disabled || isSubmittingAuth) return;
 
       const name = document.getElementById('reg-name').value.trim();
       const prefix = document.getElementById('reg-prefix').value;
@@ -1119,6 +1234,7 @@
         return;
       }
 
+      isSubmittingAuth = true;
       const fullPhone = `${prefix} ${phoneRaw}`;
       const inviteCode = 'ATELLE' + Math.floor(1000 + Math.random() * 9000);
       const email = phoneToAuthEmail(fullPhone);
@@ -1128,7 +1244,7 @@
       btn.innerText = 'Enregistrement...';
 
       try {
-        const cred = await withTimeout(createUserWithEmailAndPassword(auth, email, password), 6000);
+        const cred = await withTimeout(createUserWithEmailAndPassword(auth, email, password), 5000);
         state.uid = cred.user.uid;
         state.user = {
           name,
@@ -1151,10 +1267,11 @@
         state.pendingEvents = [];
 
         await persistAll();
-        showToast('Inscription enregistrée avec succès !');
-        enterApp();
+        startRealtimeListeners(state.uid);
+        enterApp('home');
+        showToast('Inscription réussie ! Bienvenue sur l’Accueil.');
       } catch (err) {
-        if (err.code === 'auth/email-already-in-use') {
+        if (err && err.code === 'auth/email-already-in-use') {
           showToast('Ce numéro est déjà inscrit. Passez sur Connexion.', 'error');
           window.switchAuthTab('login');
         } else {
@@ -1178,10 +1295,12 @@
           state.teamMembers = [];
           state.supportTickets = [];
           await persistAll();
-          showToast('Compte enregistré localement et prêt à synchroniser !');
-          enterApp();
+          startRealtimeListeners(state.uid);
+          enterApp('home');
+          showToast('Inscription enregistrée ! Bienvenue sur l’Accueil.');
         }
       } finally {
+        isSubmittingAuth = false;
         btn.disabled = false;
         btn.innerText = 'Créer mon compte & Accéder';
       }
@@ -1190,7 +1309,7 @@
     window.handleLogin = async function(e) {
       e.preventDefault();
       const btn = document.getElementById('login-submit-btn');
-      if (btn.disabled) return;
+      if (btn.disabled || isSubmittingAuth) return;
 
       const prefix = document.getElementById('login-prefix').value;
       const phoneRaw = document.getElementById('login-phone').value.trim();
@@ -1201,6 +1320,7 @@
         return;
       }
 
+      isSubmittingAuth = true;
       const fullPhone = `${prefix} ${phoneRaw}`;
       const email = phoneToAuthEmail(fullPhone);
       const password = pinToAuthPassword(pin);
@@ -1209,24 +1329,26 @@
       btn.innerText = 'Connexion...';
 
       try {
-        const cred = await withTimeout(signInWithEmailAndPassword(auth, email, password), 6000);
+        const cred = await withTimeout(signInWithEmailAndPassword(auth, email, password), 5000);
         await loadUserFromFirebase(cred.user.uid, {
           name: state.user?.name || 'Investisseur A-T-Elle',
           phone: fullPhone,
           pin,
           inviteCode: state.user?.inviteCode || ('ATELLE' + Math.floor(1000 + Math.random() * 9000))
         });
+        enterApp('home');
         showToast('Connexion réussie !');
-        enterApp();
       } catch (_) {
         if (state.user && state.user.phone === fullPhone && state.user.pin === pin) {
           await persistAll();
+          startRealtimeListeners(state.uid);
+          enterApp('home');
           showToast('Connexion réussie !');
-          enterApp();
         } else {
           showToast('Numéro ou mot de passe à 6 chiffres incorrect.', 'error');
         }
       } finally {
+        isSubmittingAuth = false;
         btn.disabled = false;
         btn.innerText = 'Se connecter';
       }
@@ -1240,15 +1362,15 @@
       showToast('Vous êtes déconnecté.');
     };
 
-    function enterApp() {
+    function enterApp(targetPage = 'home') {
+      currentPage = targetPage;
       document.getElementById('auth-screen').classList.add('hidden');
       document.getElementById('main-app').classList.remove('hidden');
-      window.navigate('home');
+      applyPageVisibility(targetPage);
       renderAll();
     }
 
-    // ================= NAVIGATION =================
-    window.navigate = function(pageId) {
+    function applyPageVisibility(pageId) {
       const pages = [
         'home', 'plans', 'recharge', 'wallet', 'withdraw',
         'team', 'support', 'history-recharge', 'history-withdraw', 'account'
@@ -1275,8 +1397,12 @@
         activeNav.classList.remove('text-slate-400');
         activeNav.classList.add(theme.navText);
       }
+    }
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    // ================= NAVIGATION =================
+    window.navigate = function(pageId) {
+      currentPage = pageId;
+      applyPageVisibility(pageId);
       renderAll();
     };
 
@@ -1296,6 +1422,7 @@
       document.getElementById('home-team-bonus').innerText = formatFCFA(state.teamBonus);
       document.getElementById('withdraw-balance').innerText = formatFCFA(state.balance);
 
+      renderHomeClaims();
       renderPlans();
       renderActivePlans();
       renderRechargePoints();
@@ -1306,7 +1433,41 @@
       lucide.createIcons();
     }
 
-    // ================= PLANS & CYCLE 24H =================
+    // ================= RÉCLAMATION & CYCLE 24H =================
+    function renderHomeClaims() {
+      const box = document.getElementById('home-claim-box');
+      const list = document.getElementById('home-claim-list');
+      const summary = document.getElementById('home-claim-summary');
+
+      if (!state.activePlans || state.activePlans.length === 0) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const now = Date.now();
+      const readyCount = state.activePlans.filter(p => ((p.nextClaimAt || 0) - now) <= 0).length;
+      box.classList.remove('hidden');
+      summary.innerText = readyCount > 0 ? `${readyCount} prêt(s) à réclamer` : `${state.activePlans.length} en attente (24h)`;
+
+      list.innerHTML = state.activePlans.map(item => {
+        const remaining = (item.nextClaimAt || 0) - now;
+        const isReady = remaining <= 0;
+        return `
+          <div class="bg-slate-950/85 border ${isReady ? 'border-emerald-400/50' : 'border-amber-500/20'} rounded-xl p-3 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-extrabold text-white">${item.name} — <span class="text-emerald-400">+${formatFCFA(item.daily)}</span></p>
+              <p class="text-[10px] ${isReady ? 'text-emerald-300 font-bold' : 'text-amber-200/75'} mt-0.5">
+                <span class="claim-timer" data-next="${item.nextClaimAt}">${isReady ? '24h écoulées — Revenu prêt' : 'Disponible dans : ' + formatCountdown(remaining)}</span>
+              </p>
+            </div>
+            <button type="button" onclick="claimDaily(${item.uid})" ${isReady ? '' : 'disabled'} class="px-3 py-2 rounded-lg text-xs font-extrabold shrink-0 ${isReady ? 'emerald-gradient text-slate-950 cursor-pointer' : 'bg-slate-800 text-slate-400 border border-slate-700 cursor-not-allowed'}">
+              ${isReady ? 'Réclamer' : '24h requis'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderPlans() {
       const container = document.getElementById('plans-list');
       container.innerHTML = INVESTMENT_PLANS.map(plan => `
@@ -1328,7 +1489,7 @@
 
           <div class="grid grid-cols-2 gap-2 bg-slate-950/80 p-3 rounded-xl border border-amber-500/20 text-xs mb-3">
             <div class="flex flex-col">
-              <span class="text-[10px] text-amber-200/70">Revenu / jour (24h)</span>
+              <span class="text-[10px] text-amber-200/70">Revenu / 24h</span>
               <span class="font-extrabold text-emerald-400 text-sm">+${formatFCFA(plan.daily)}</span>
             </div>
             <div class="flex flex-col text-right">
@@ -1345,8 +1506,8 @@
             </div>
           </div>
 
-          <button type="button" onclick="buyPlan('${plan.id}')" class="w-full py-3 rounded-xl gold-gradient text-slate-950 font-extrabold text-xs hover:opacity-95 transition shadow-md shadow-amber-500/15">
-            Investir dans ${plan.name} (${formatFCFA(plan.price)})
+          <button type="button" onclick="buyPlan('${plan.id}')" class="w-full py-3 rounded-xl gold-gradient text-slate-950 font-extrabold text-xs hover:opacity-95 shadow-md shadow-amber-500/15">
+            Acheter ${plan.name} (${formatFCFA(plan.price)})
           </button>
         </div>
       `).join('');
@@ -1376,7 +1537,7 @@
       });
 
       await persistAll();
-      showToast(`${plan.name} activé et enregistré ! Revenus disponibles dans 24h.`);
+      showToast(`${plan.name} acheté ! Réclamation des revenus disponible dans 24h.`);
       renderAll();
     };
 
@@ -1402,10 +1563,10 @@
               <p class="text-[11px] text-emerald-400 font-semibold mt-0.5">+${formatFCFA(item.daily)} / 24h • ${item.daysLeft}j restants</p>
               <p class="text-[10px] ${isReady ? 'text-emerald-300 font-bold' : 'text-amber-200/75'} mt-0.5 flex items-center gap-1">
                 <i data-lucide="clock" class="w-3 h-3"></i>
-                <span class="claim-timer" data-next="${item.nextClaimAt}">${isReady ? 'Revenu de 24h disponible !' : 'Prochain crédit dans : ' + formatCountdown(remaining)}</span>
+                <span class="claim-timer" data-next="${item.nextClaimAt}">${isReady ? 'Revenu de 24h disponible !' : 'Réclamation dans : ' + formatCountdown(remaining)}</span>
               </p>
             </div>
-            <button type="button" onclick="claimDaily(${item.uid})" ${isReady ? '' : 'disabled'} class="px-3 py-2 rounded-lg text-xs font-extrabold shrink-0 transition ${isReady ? 'emerald-gradient text-slate-950 shadow cursor-pointer' : 'bg-slate-800/90 text-slate-400 border border-slate-700 cursor-not-allowed'}">
+            <button type="button" onclick="claimDaily(${item.uid})" ${isReady ? '' : 'disabled'} class="px-3 py-2 rounded-lg text-xs font-extrabold shrink-0 ${isReady ? 'emerald-gradient text-slate-950 shadow cursor-pointer' : 'bg-slate-800/90 text-slate-400 border border-slate-700 cursor-not-allowed'}">
               ${isReady ? 'Réclamer' : 'En cours (24h)'}
             </button>
           </div>
@@ -1419,7 +1580,7 @@
 
       const now = Date.now();
       if (((item.nextClaimAt || 0) - now) > 0) {
-        showToast(`Patientez encore ${formatCountdown(item.nextClaimAt - now)} avant de réclamer.`, 'error');
+        showToast(`Patientez encore ${formatCountdown(item.nextClaimAt - now)} (24h après achat).`, 'error');
         return;
       }
 
@@ -1429,24 +1590,39 @@
 
       if (item.daysLeft <= 0) {
         state.activePlans = state.activePlans.filter(p => p.uid !== uid);
-        showToast(`+${formatFCFA(item.daily)} crédités ! Cycle terminé.`);
+        showToast(`+${formatFCFA(item.daily)} réclamés ! Cycle terminé.`);
       } else {
         item.nextClaimAt = now + CYCLE_24H_MS;
-        showToast(`+${formatFCFA(item.daily)} crédités ! Prochaine réclamation dans 24h.`);
+        showToast(`+${formatFCFA(item.daily)} réclamés ! Prochaine réclamation dans 24h.`);
       }
 
       await persistAll();
       renderAll();
     };
 
+    // Mise à jour douce du texte du minuteur sans faire clignoter ou bouger l'écran
     setInterval(() => {
       if (!state.user || state.activePlans.length === 0) return;
       const now = Date.now();
+      let newlyReady = false;
       document.querySelectorAll('.claim-timer').forEach(el => {
         const next = parseInt(el.getAttribute('data-next'), 10);
-        if (next - now <= 0) renderActivePlans();
-        else el.innerText = 'Prochain crédit dans : ' + formatCountdown(next - now);
+        const diff = next - now;
+        if (diff <= 0) {
+          if (el.dataset.ready !== '1') {
+            el.dataset.ready = '1';
+            newlyReady = true;
+          }
+          el.innerText = 'Revenu de 24h disponible !';
+        } else {
+          el.innerText = 'Réclamation dans : ' + formatCountdown(diff);
+        }
       });
+      if (newlyReady) {
+        renderHomeClaims();
+        renderActivePlans();
+        lucide.createIcons();
+      }
     }, 1000);
 
     // ================= RECHARGE =================
@@ -1473,7 +1649,7 @@
           `;
         }
         return `
-          <div onclick="selectRechargePoint('${pt.id}')" class="p-3.5 rounded-xl border cursor-pointer transition ${isSelected ? 'bg-emerald-900/50 border-emerald-400 shadow-lg shadow-emerald-950/50' : 'bg-slate-950/70 border-emerald-500/20 hover:border-emerald-500/40'}">
+          <div onclick="selectRechargePoint('${pt.id}')" class="p-3.5 rounded-xl border cursor-pointer ${isSelected ? 'bg-emerald-900/50 border-emerald-400 shadow-lg shadow-emerald-950/50' : 'bg-slate-950/70 border-emerald-500/20 hover:border-emerald-500/40'}">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 rounded-lg bg-slate-900 border border-white/10 flex items-center justify-center font-extrabold text-xs ${pt.color}">${pt.badge}</div>
@@ -1534,9 +1710,11 @@
         uid: state.uid || '',
         userName: state.user?.name || '',
         userPhone: state.user?.phone || '',
+        phone: state.user?.phone || '',
         amount,
         method: pt.name,
         ref: refId,
+        reference: refId,
         status: 'En attente',
         date: new Date().toLocaleString('fr-FR')
       };
@@ -1657,6 +1835,7 @@
         uid: state.uid || '',
         userName: state.user?.name || '',
         userPhone: state.user?.phone || '',
+        phone: state.user?.phone || '',
         amount,
         net,
         network: wallet.network,
@@ -1890,10 +2069,10 @@
     lucide.createIcons();
 
     if (state.user) {
-      enterApp();
+      enterApp('home');
+      startRealtimeListeners(state.uid || null);
     }
 
-    // Réessaie la synchronisation cloud périodiquement si nécessaire
     setInterval(() => {
       if (state.user && state.pendingSync) {
         persistAll();
@@ -1901,12 +2080,12 @@
     }, 8000);
 
     onAuthStateChanged(auth, async (firebaseUser) => {
-      if (firebaseUser) {
+      if (firebaseUser && !isSubmittingAuth) {
         await loadUserFromFirebase(firebaseUser.uid);
         if (!document.getElementById('main-app').classList.contains('hidden')) {
           renderAll();
         } else if (state.user) {
-          enterApp();
+          enterApp('home');
         }
       }
     });
